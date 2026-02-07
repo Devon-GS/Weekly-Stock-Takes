@@ -5,4 +5,6 @@
 ../__pycache__/
 coffee/__pycache__/
 __pycache__/
-stocktakes.db
+/stocktakes.db
+/viewer/__init__.py
+/viewer/Milk Viewer.xlsx

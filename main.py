@@ -1,5 +1,6 @@
 from tkinter import *
 from coffee.milk_use import milk_usage
+from viewer.milk_viewer import viewer
 
 
 
@@ -12,6 +13,9 @@ coffee_frame.pack(fill="x", expand="no", padx=20)
 
 milk_button = Button(coffee_frame, text='Milk Usage', width=12, command=milk_usage)
 milk_button.grid(row=1, column=0, padx=(5,10))
+
+milk_viewer_button = Button(coffee_frame, text='Milk Usage Viewer', width=12, command=viewer)
+milk_viewer_button.grid(row=2, column=0, padx=(5,10))
 
 
 

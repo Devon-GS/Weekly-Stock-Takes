@@ -43,6 +43,7 @@ if not os.path.exists(database_path):
 			twoLiter TEXT,
 			oneLiter TEXT,
 			fiveMil TEXT,
+			coffeeSold TEXT,
 		    usage TEXT		   
 			)'''
 		)
@@ -83,20 +84,35 @@ def milk_use_db(date, milk_two, milk_one, milk_five):
 	t_milk = int(milk_two) * 2000
 	o_milk = int(milk_one) * 1000
 	f_milk =  int(milk_five) * 500
-	total_coffee = importer.milk()
-	usage = float(t_milk + o_milk + f_milk) / (total_coffee[0] + total_coffee[1])
+
+	coffee = importer.milk()
+	total_coffee = coffee[0] + coffee[1]
+	usage = float(t_milk + o_milk + f_milk) / (total_coffee)
 
 	con = sqlite3.connect(database_path)
 	c = con.cursor()
 
-	c.execute("INSERT INTO milkUsage VALUES (:date, :twoLiter, :oneLiter, :fiveMil, :usage)",
+	c.execute("INSERT INTO milkUsage VALUES (:date, :twoLiter, :oneLiter, :fiveMil, :coffeeSold, :usage)",
 						{
 							'date' : f_date,
 							'twoLiter' : milk_two,
 							'oneLiter' : milk_one,
 							'fiveMil' : milk_five,
+							'coffeeSold' : total_coffee,
 							'usage' : usage
 						})
 	
 	con.commit()
 	con.close()
+
+def get_milk_usage():
+	con = sqlite3.connect(database_path)
+	c = con.cursor()
+
+	c.execute("SELECT * FROM milkUsage")
+	records = c.fetchall()
+	
+	con.commit()
+	con.close()
+
+	return records
