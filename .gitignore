@@ -8,3 +8,4 @@ __pycache__/
 /stocktakes.db
 /viewer/__init__.py
 /viewer/Milk Viewer.xlsx
+/viewer/Bean Viewer.xlsx
