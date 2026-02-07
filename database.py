@@ -153,17 +153,6 @@ def milk_use_db(date, milk_two, milk_one, milk_five):
 	con.commit()
 	con.close()
 
-def get_milk_usage():
-	con = sqlite3.connect(database_path)
-	c = con.cursor()
-
-	c.execute("SELECT * FROM milkUsage")
-	records = c.fetchall()
-	
-	con.commit()
-	con.close()
-
-	return records
 
 # ##############################################################################################
 # BEAN COFFEE
@@ -192,3 +181,19 @@ def bean_use_db(date, ameri, creme, latte, cappu, flat):
 	
 	con.commit()
 	con.close()
+
+# ##############################################################################################
+# GET DATA FROM DATABASE
+# ##############################################################################################
+
+def get_data_db(table):
+	con = sqlite3.connect(database_path)
+	c = con.cursor()
+
+	c.execute(f"SELECT * FROM {table}")
+	records = c.fetchall()
+	
+	con.commit()
+	con.close()
+
+	return records

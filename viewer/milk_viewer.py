@@ -3,7 +3,7 @@ import sys
 from tkinter import messagebox
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, NamedStyle, Font, Border, Side
-from database import get_milk_usage
+from database import get_data_db
 
 
 def get_save_path(filename):
@@ -15,7 +15,7 @@ def get_save_path(filename):
 	return os.path.join(base_path, filename)
 
 def viewer():
-	records = get_milk_usage()
+	records = get_data_db('milkUsage')
 
 	# Format setup
 	hd_format = NamedStyle(name="heading_format")
