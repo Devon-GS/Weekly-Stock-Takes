@@ -4,3 +4,5 @@
 /Sales.csv
 ../__pycache__/
 coffee/__pycache__/
+__pycache__/
+stocktakes.db

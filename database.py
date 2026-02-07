@@ -1,4 +1,5 @@
 from dateutil import parser
+import importer
 import sqlite3
 import os
 import sys
@@ -30,7 +31,7 @@ def get_db_path(db_filename):
 # ##############################################################################################
 
 # Get database path
-database_path = get_db_path('employeeLeave.db')
+database_path = get_db_path('stocktakes.db')
 
 if not os.path.exists(database_path):
 	con = sqlite3.connect(database_path)
@@ -41,7 +42,8 @@ if not os.path.exists(database_path):
 			date TEXT,
 			twoLiter TEXT,
 			oneLiter TEXT,
-			fiveMil TEXT
+			fiveMil TEXT,
+		    usage TEXT		   
 			)'''
 		)
 
@@ -78,3 +80,23 @@ if not os.path.exists(database_path):
 
 def milk_use_db(date, milk_two, milk_one, milk_five):
 	f_date = str(parser.parse(date, dayfirst=True).strftime('%d/%m/%Y'))
+	t_milk = int(milk_two) * 2000
+	o_milk = int(milk_one) * 1000
+	f_milk =  int(milk_five) * 500
+	total_coffee = importer.milk()
+	usage = float(t_milk + o_milk + f_milk) / (total_coffee[0] + total_coffee[1])
+
+	con = sqlite3.connect(database_path)
+	c = con.cursor()
+
+	c.execute("INSERT INTO milkUsage VALUES (:date, :twoLiter, :oneLiter, :fiveMil, :usage)",
+						{
+							'date' : f_date,
+							'twoLiter' : milk_two,
+							'oneLiter' : milk_one,
+							'fiveMil' : milk_five,
+							'usage' : usage
+						})
+	
+	con.commit()
+	con.close()

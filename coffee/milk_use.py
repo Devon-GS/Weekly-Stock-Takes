@@ -1,4 +1,6 @@
 from tkinter import *
+from tkinter import messagebox
+import database
 
 
 def milk_usage():
@@ -33,12 +35,30 @@ def milk_usage():
 	milk_five_entry.grid(row=4, column=1, padx=10, pady=10)
 	
 	def save():
-		date = date_entry.get()
-		milk_two = milk_two_entry.get()
-		milk_one = milk_one_entry.get()
-		milk_five = milk_five_entry.get()
+		try:
+			date = date_entry.get()
+			milk_two = milk_two_entry.get()
+			milk_one = milk_one_entry.get()
+			milk_five = milk_five_entry.get()
 
-		print(date, milk_two, milk_one, milk_five)
+			if milk_two == '':
+				milk_two = 0
+			if milk_one == '':
+				milk_one = 0
+			if milk_five == '':
+				milk_five =0
+
+			# Sedn to database
+			database.milk_use_db(date, milk_two, milk_one, milk_five)
+
+			# Clear entry boxes
+			date_entry.delete(0, END)
+			milk_two_entry.delete(0, END)
+			milk_one_entry.delete(0, END)
+			milk_five_entry.delete(0, END)
+
+		except Exception as error:
+			messagebox.showerror(title="Error", message=error)
 
 	save_button = Button(top, text="Save", command=save)
 	save_button.grid(row=7, column=0, columnspan=2, sticky=NSEW, padx=10, pady=10)
