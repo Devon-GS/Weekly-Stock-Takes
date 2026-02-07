@@ -25,6 +25,50 @@ def get_db_path(db_filename):
 		
 	return os.path.join(base_path, db_filename)
 
+# ###########################################################################################
+database_path = get_db_path('stocktakes.db')
+con = sqlite3.connect(database_path)
+c = con.cursor()
+
+# Milk usage
+c.execute('''CREATE TABLE IF NOT EXISTS milkUsage (
+		date TEXT,
+		twoLiter TEXT,
+		oneLiter TEXT,
+		fiveMil TEXT,
+		coffeeSold TEXT,
+		usage TEXT		   
+		)'''
+	)
+
+c.execute('''CREATE TABLE IF NOT EXISTS coffeeBean (
+		date TEXT,
+		americano Text,
+		cafeCreme TEXT,
+		cafeLatte TEXT,
+		cappuccino TEXT,
+		flatWhite TEXT,
+		total TEXT,
+		coffeeSold TEXT
+		)'''
+	)
+
+# c.execute('''CREATE TABLE IF NOT EXISTS sickLeave (
+# 		ID TEXT,
+# 		firstName Text,
+# 		leaveTaken INTEGER,
+# 		leaveStart TEXT,
+# 		leaveEnd TEXT,
+# 		comment TEXT,
+# 		FOREIGN KEY (ID) REFERENCES employees (ID)
+# 		ON DELETE CASCADE
+# 		)'''
+# 	)
+
+con.commit()
+con.close()
+# ###########################################################################################
+
 
 # ##############################################################################################
 # INITIALIZE DATABASE
@@ -48,17 +92,18 @@ if not os.path.exists(database_path):
 			)'''
 		)
 
-	# c.execute('''CREATE TABLE IF NOT EXISTS annualLeave (
-	# 		ID TEXT,
-	# 		firstName Text,
-	# 		leaveTaken INTEGER,
-	# 		leaveStart TEXT,
-	# 		leaveEnd TEXT,
-	# 		comment TEXT,
-	# 		FOREIGN KEY (ID) REFERENCES employees (ID)
-	# 		ON DELETE CASCADE
-	# 		)'''
-	# 	)
+	c.execute('''CREATE TABLE IF NOT EXISTS coffeeBean (
+			date TEXT,
+			americano Text,
+			cafeCreme TEXT,
+			cafeLatte TEXT,
+			cappuccino TEXT,
+			flatWhite TEXT,
+			flatWhite TEXT,
+		    total TEXT,
+		    coffeeSold TEXT
+			)'''
+		)
 
 	# c.execute('''CREATE TABLE IF NOT EXISTS sickLeave (
 	# 		ID TEXT,
@@ -78,6 +123,9 @@ if not os.path.exists(database_path):
 # ##############################################################################################
 # DATABSE FUNCTIONS
 # ##############################################################################################
+# ##############################################################################################
+# MILK USAGE
+# ##############################################################################################
 
 def milk_use_db(date, milk_two, milk_one, milk_five):
 	f_date = str(parser.parse(date, dayfirst=True).strftime('%d/%m/%Y'))
@@ -92,7 +140,7 @@ def milk_use_db(date, milk_two, milk_one, milk_five):
 	con = sqlite3.connect(database_path)
 	c = con.cursor()
 
-	c.execute("INSERT INTO milkUsage VALUES (:date, :twoLiter, :oneLiter, :fiveMil, :coffeeSold, :usage)",
+	c.execute("INSERT INTO coffeeBean VALUES (:date, :twoLiter, :oneLiter, :fiveMil, :coffeeSold, :usage)",
 						{
 							'date' : f_date,
 							'twoLiter' : milk_two,
@@ -116,3 +164,31 @@ def get_milk_usage():
 	con.close()
 
 	return records
+
+# ##############################################################################################
+# BEAN COFFEE
+# ##############################################################################################
+
+def bean_use_db(date, ameri, creme, latte, cappu, flat):
+	f_date = str(parser.parse(date, dayfirst=True).strftime('%d/%m/%Y'))
+	total_coffees = int(ameri) + int(creme) + int(latte) + int(cappu) + int(flat)
+
+	coffee = importer.bean_coffee()
+
+	con = sqlite3.connect(database_path)
+	c = con.cursor()
+
+	c.execute("INSERT INTO coffeeBean VALUES (:date, :americano, :cafeCreme, :cafeLatte, :cappuccino, :flatWhite, :total, :coffeeSold)",
+						{
+							'date' : f_date,
+							'americano' : ameri,
+							'cafeCreme' : creme,
+							'cafeLatte' : latte,
+							'cappuccino' : cappu,
+							'flatWhite' : flat,
+							'total' : total_coffees,
+							'coffeeSold' : coffee
+						})
+	
+	con.commit()
+	con.close()

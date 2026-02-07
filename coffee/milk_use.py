@@ -15,20 +15,20 @@ def milk_usage():
 	date_entry = Entry(top)
 	date_entry.grid(row=0, column=1, padx=10, pady=10)
 
-	# 2l Milk
+	# 2l milk
 	milk_two_label = Label(top, text="2 Liter Milk:")
 	milk_two_label.grid(row=2, column=0, padx=10, pady=10)
 	milk_two_entry = Entry(top)
 	milk_two_entry.grid(row=2, column=1, padx=10, pady=10)
 
-	# First name
+	# 1l milk
 	milk_one_label = Label(top, text="1 Liter Milk:")
 	milk_one_label.grid(row=3, column=0, padx=10, pady=10)
 	milk_one_entry = Entry(top)
 	milk_one_entry.grid(row=3, column=1, padx=10, pady=10)
 	
 
-	# Last name
+	# 500m milk
 	milk_five_label = Label(top, text="500m Milk")
 	milk_five_label.grid(row=4, column=0, padx=10, pady=10)
 	milk_five_entry = Entry(top)
