@@ -7,36 +7,38 @@ def milk_usage():
 	# top.geometry("1150x550")
 	top.title("Coffee Milk Used")
 
+	# Date
+	date_label = Label(top, text="Date:")
+	date_label.grid(row=0, column=0, padx=10, pady=10)
+	date_entry = Entry(top)
+	date_entry.grid(row=0, column=1, padx=10, pady=10)
+
 	# 2l Milk
-	milk_two_label = Label(top, text="ID:")
-	milk_two_label.grid(row=0, column=0, padx=10, pady=10)
+	milk_two_label = Label(top, text="2 Liter Milk:")
+	milk_two_label.grid(row=2, column=0, padx=10, pady=10)
 	milk_two_entry = Entry(top)
-	milk_two_entry.grid(row=0, column=1, padx=10, pady=10)
+	milk_two_entry.grid(row=2, column=1, padx=10, pady=10)
 
-	# # First name
-	# fname_label = Label(top, text="First Name:")
-	# fname_label.grid(row=1, column=0, padx=10, pady=10)
-	# fname_entry = Entry(top)
-	# fname_entry.grid(row=1, column=1, padx=10, pady=10)
-	# fname_entry.insert(0,fname)
-	# fname_entry.config(state='readonly')
+	# First name
+	milk_one_label = Label(top, text="1 Liter Milk:")
+	milk_one_label.grid(row=3, column=0, padx=10, pady=10)
+	milk_one_entry = Entry(top)
+	milk_one_entry.grid(row=3, column=1, padx=10, pady=10)
+	
 
-	# # Last name
-	# sname_label = Label(top, text="Last Name:")
-	# sname_label.grid(row=2, column=0, padx=10, pady=10)
-	# sname_entry = Entry(top)
-	# sname_entry.grid(row=2, column=1, padx=10, pady=10)
-	# sname_entry.insert(0,sname)
-	# sname_entry.config(state='readonly')
+	# Last name
+	milk_five_label = Label(top, text="500m Milk")
+	milk_five_label.grid(row=4, column=0, padx=10, pady=10)
+	milk_five_entry = Entry(top)
+	milk_five_entry.grid(row=4, column=1, padx=10, pady=10)
+	
+	def save():
+		date = date_entry.get()
+		milk_two = milk_two_entry.get()
+		milk_one = milk_one_entry.get()
+		milk_five = milk_five_entry.get()
 
-	# # Leave taken (No. days)
-	# leave_label = Label(top, text="Leave Taken in days:")
-	# leave_label.grid(row=3, column=0, padx=10, pady=10)
-	# leave_entry = Entry(top)
-	# leave_entry.grid(row=3, column=1, padx=10, pady=10)
+		print(date, milk_two, milk_one, milk_five)
 
-	# # Leave Start 
-	# leave_start_label = Label(top, text="Leave Start Date:")
-	# leave_start_label.grid(row=4, column=0, padx=10, pady=10)
-	# leave_start_entry = Entry(top)
-	# leave_start_entry.grid(row=4, column=1, padx=10, pady=10)
+	save_button = Button(top, text="Save", command=save)
+	save_button.grid(row=7, column=0, columnspan=2, sticky=NSEW, padx=10, pady=10)
