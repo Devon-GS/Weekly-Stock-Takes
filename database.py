@@ -227,9 +227,9 @@ def lavazza_use_db(date, delivery, count):
 def sugar_use_db(date, sugar_buy, sugar_hand, sweetner_buy, sweetner_hand):
 	coffee = coffee_sugar()
 
-	b_sugar = int(sugar_buy) * 4
+	b_sugar = int(sugar_buy) 
 	h_sugar = int(sugar_hand) / 4
-	b_sweetner = int(sweetner_buy) * 1
+	b_sweetner = int(sweetner_buy) 
 	h_sweetner = int(sweetner_hand) / 1
 
 	con = sqlite3.connect(database_path)

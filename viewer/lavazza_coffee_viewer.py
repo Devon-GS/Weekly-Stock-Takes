@@ -29,6 +29,9 @@ def viewer():
 		hd_format = NamedStyle(name="heading_format")
 		hd_format.font = Font(bold=True, underline='single')
 
+		# Register the style with the workbook
+		wb.add_named_style(hd_format)
+
 		headings = {'A': 10.75, 'B': 9.18, 'C': 9.18, 'D': 10.04, 'E': 16.04, 'F': 12.32, 'G': 10.46}
 
 		# Headings
@@ -71,7 +74,7 @@ def viewer():
 
 	else:
 		# Start woorkbook
-		wb = load_workbook()
+		wb = load_workbook(save_path)
 		ws = wb.active
 
 		# Format setup
