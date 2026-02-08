@@ -65,6 +65,16 @@ c.execute('''CREATE TABLE IF NOT EXISTS lavazza (
 		)'''
 	)
 
+c.execute('''CREATE TABLE IF NOT EXISTS coffeeSugar (
+		date TEXT,
+		sugarBuy Text,
+		sugarHand TEXT,
+		sweetnerBuy TEXT,
+		sweetnerHand TEXT,
+		coffeeSold TEXT
+		)'''
+	)
+
 con.commit()
 con.close()
 # ###########################################################################################
@@ -113,12 +123,23 @@ if not os.path.exists(database_path):
 		)'''
 	)
 
+	c.execute('''CREATE TABLE IF NOT EXISTS coffeeSugar (
+		date TEXT,
+		sugarBuy Text,
+		sugarHand TEXT,
+		sweetnerBuy TEXT,
+		sweetnerHand TEXT,
+		coffeeSold TEXT
+		)'''
+	)
+
 	con.commit()
 	con.close()
 
 # ##############################################################################################
 # DATABSE FUNCTIONS
 # ##############################################################################################
+
 # ##############################################################################################
 # MILK USAGE
 # ##############################################################################################
@@ -198,6 +219,11 @@ def lavazza_use_db(date, delivery, count):
 	
 	con.commit()
 	con.close()
+
+# ##############################################################################################
+# SUGAR FOR COFFEE
+# ##############################################################################################
+
 
 # ##############################################################################################
 # GET DATA FROM DATABASE

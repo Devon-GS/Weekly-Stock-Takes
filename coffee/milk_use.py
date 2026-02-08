@@ -48,7 +48,7 @@ def milk_usage():
 			if milk_five == '':
 				milk_five =0
 
-			# Sedn to database
+			# Send to database
 			database.milk_use_db(date, milk_two, milk_one, milk_five)
 
 			# Clear entry boxes

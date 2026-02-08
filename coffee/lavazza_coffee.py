@@ -34,7 +34,7 @@ def lavazza_coffee():
 			delivery = deliveries_entry.get()
 			count = count_entry.get()
 
-			# Sedn to database
+			# Send to database
 			database.lavazza_use_db(date, delivery, count)
 
 			# Clear entry boxes

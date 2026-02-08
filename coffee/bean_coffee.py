@@ -54,7 +54,7 @@ def bean_coffee():
 			cappu = cappuccino_entry.get()
 			flat = flat_entry.get()
 
-			# Sedn to database
+			# Send to database
 			database.bean_use_db(date, ameri, creme, latte, cappu, flat)
 
 			# Clear entry boxes
