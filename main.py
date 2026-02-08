@@ -4,6 +4,7 @@ from coffee.bean_coffee import bean_coffee
 from coffee.lavazza_coffee import lavazza_coffee
 from viewer.milk_viewer import viewer
 from viewer.bean_coffee_viewer import viewer as bean_viewer
+from viewer.lavazza_coffee_viewer import viewer as lavazza_viewer
 
 
 
@@ -28,6 +29,9 @@ bean_viewer_button.grid(row=4, column=0, padx=(5,10))
 
 bean_coffee_button = Button(coffee_frame, text='Lavazza Coffee', width=12, command=lavazza_coffee)
 bean_coffee_button.grid(row=5, column=0, padx=(5,10))
+
+lavazza_viewer_button = Button(coffee_frame, text='Lavazza Coffee Viewer', width=12, command=lavazza_viewer)
+lavazza_viewer_button.grid(row=6, column=0, padx=(5,10))
 
 
 # ROOT WINDOW CONFIG

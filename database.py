@@ -60,7 +60,8 @@ c.execute('''CREATE TABLE IF NOT EXISTS coffeeBean (
 c.execute('''CREATE TABLE IF NOT EXISTS lavazza (
 		date TEXT,
 		deliveries Text,
-		actualCount TEXT
+		actualCount TEXT,
+		coffeeSold TEXT
 		)'''
 	)
 
