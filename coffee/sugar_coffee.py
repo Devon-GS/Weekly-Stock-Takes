@@ -49,7 +49,7 @@ def sugar_coffee():
 			sweetner_hand = sweetner_hand_entry.get()
 
 			# Send to database
-			# database.lavazza_use_db(date, delivery, count)
+			database.sugar_use_db(date, sugar_buy, sugar_hand, sweetner_buy, sweetner_hand)
 
 			# Clear entry boxes
 			date_entry.delete(0, END)

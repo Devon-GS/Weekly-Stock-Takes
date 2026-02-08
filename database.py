@@ -224,6 +224,30 @@ def lavazza_use_db(date, delivery, count):
 # SUGAR FOR COFFEE
 # ##############################################################################################
 
+def sugar_use_db(date, sugar_buy, sugar_hand, sweetner_buy, sweetner_hand):
+	coffee = coffee_sugar()
+
+	b_sugar = int(sugar_buy) * 4
+	h_sugar = int(sugar_hand) / 4
+	b_sweetner = int(sweetner_buy) * 1
+	h_sweetner = int(sweetner_hand) / 1
+
+	con = sqlite3.connect(database_path)
+	c = con.cursor()
+
+	c.execute("INSERT INTO coffeeSugar VALUES (:date, :sugarBuy, :sugarHand, :sweetnerBuy, :sweetnerHand, :coffeeSold)",
+						{
+							'date' : date,
+							'sugarBuy' : b_sugar,
+							'sugarHand' : h_sugar,
+							'sweetnerBuy' : b_sweetner,
+							'sweetnerHand' : h_sweetner,
+							'coffeeSold' : coffee
+						})
+	
+	con.commit()
+	con.close()
+
 
 # ##############################################################################################
 # GET DATA FROM DATABASE
