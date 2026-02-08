@@ -21,7 +21,7 @@ def viewer():
 	hd_format = NamedStyle(name="heading_format")
 	hd_format.font = Font(bold=True, underline='single')
 
-	headings = {'A': 10.75, 'B': 10.61, 'C': 11.32, 'D': 9.89, 'E': 11.18, 'F': 10.32, 'G': 13.75, 'H': 11.32, 'I': 9.18}
+	headings = {'A': 10.75, 'B': 10.61, 'C': 11.32, 'D': 9.89, 'E': 11.18, 'F': 10.32, 'G': 13.75, 'H': 11.32, 'I': 13.89, 'J': 9.18}
 
 	# Start woorkbook
 	wb = Workbook()
@@ -37,8 +37,9 @@ def viewer():
 	ws['E1'] = 'Cappuccino'
 	ws['F1'] = 'Flat White'
 	ws['G1'] = 'Machine Total'
-	ws['H1'] = 'Coffee Sold'
-	ws['I1'] = 'Balance'
+	ws['H1'] = 'Coffee Sales'
+	ws['I1'] = 'Machine Sales'
+	ws['J1'] = 'Balance'
 
 	row = 0
 
@@ -51,7 +52,8 @@ def viewer():
 		ws[f'F{2 + row}'] = int(rec[5])
 		ws[f'G{2 + row}'] = int(rec[6])
 		ws[f'H{2 + row}'] = float(rec[7])
-		ws[f'I{2 + row}'] = f'=H{2 + row}-(G{2 + row}-G{1 + row})'
+		ws[f'I{2 + row}'] = f'=G{2 + row}-G{1 + row}'
+		ws[f'J{2 + row}'] = f'=H{2 + row}-I{2 + row}'
 
 		row += 1
 
