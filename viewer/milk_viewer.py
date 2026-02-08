@@ -40,6 +40,8 @@ def viewer():
 		ws['D1'] = '500m'
 		ws['E1'] = 'Coffees Sold'
 		ws['F1'] = 'Usage'
+		ws.merge_cells('G1:I1')
+		ws['G1'] = 'Comment'
 
 		row = 0
 
@@ -50,6 +52,7 @@ def viewer():
 			ws[f'D{2 + row}'] = int(rec[3])
 			ws[f'E{2 + row}'] = float(rec[4])
 			ws[f'F{2 + row}'] = float(rec[5])
+			ws.merge_cells(f'G{2 + row}:I{2 + row}')
 
 			row += 1
 
@@ -62,6 +65,10 @@ def viewer():
 		for col in headings.keys():
 			for cell in ws[col]:
 				cell.alignment = Alignment(horizontal='center')
+
+		# Merge cell format
+		ws['G1'].style = 'heading_format'
+		ws['G1'].alignment = Alignment(horizontal='center')
 
 		try:
 			wb.save(save_path)
@@ -87,6 +94,8 @@ def viewer():
 		ws['D1'] = '500m'
 		ws['E1'] = 'Coffees Sold'
 		ws['F1'] = 'Usage'
+		ws.merge_cells('G1:I1')
+		ws['G1'] = 'Comment'
 
 		row = 0
 
@@ -97,6 +106,7 @@ def viewer():
 			ws[f'D{2 + row}'] = int(rec[3])
 			ws[f'E{2 + row}'] = float(rec[4])
 			ws[f'F{2 + row}'] = float(rec[5])
+			ws.merge_cells(f'G{2 + row}:I{2 + row}')
 
 			row += 1
 
@@ -109,6 +119,10 @@ def viewer():
 		for col in headings.keys():
 			for cell in ws[col]:
 				cell.alignment = Alignment(horizontal='center')
+
+		# Merge cell format
+		ws['G1'].style = 'heading_format'
+		ws['G1'].alignment = Alignment(horizontal='center')
 
 		try:
 			wb.save(save_path)

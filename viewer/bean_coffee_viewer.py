@@ -45,6 +45,8 @@ def viewer():
 		ws['H1'] = 'Coffee Sales'
 		ws['I1'] = 'Machine Sales'
 		ws['J1'] = 'Balance'
+		ws.merge_cells('K1:M1')
+		ws['K1'] = 'Comment'
 
 		row = 0
 
@@ -59,6 +61,7 @@ def viewer():
 			ws[f'H{2 + row}'] = float(rec[7])
 			ws[f'I{2 + row}'] = f'=G{2 + row}-G{1 + row}'
 			ws[f'J{2 + row}'] = f'=H{2 + row}-I{2 + row}'
+			ws.merge_cells(f'K{2 + row}:M{2 + row}')
 
 			row += 1
 
@@ -71,6 +74,10 @@ def viewer():
 		for col in headings.keys():
 			for cell in ws[col]:
 				cell.alignment = Alignment(horizontal='center')
+
+		# Merge cell format
+		ws['K1'].style = 'heading_format'
+		ws['K1'].alignment = Alignment(horizontal='center')
 
 		try:
 			wb.save(save_path)
@@ -99,6 +106,8 @@ def viewer():
 		ws['H1'] = 'Coffee Sales'
 		ws['I1'] = 'Machine Sales'
 		ws['J1'] = 'Balance'
+		ws.merge_cells('K1:M1')
+		ws['K1'] = 'Comment'
 
 		row = 0
 
@@ -113,6 +122,7 @@ def viewer():
 			ws[f'H{2 + row}'] = float(rec[7])
 			ws[f'I{2 + row}'] = f'=G{2 + row}-G{1 + row}'
 			ws[f'J{2 + row}'] = f'=H{2 + row}-I{2 + row}'
+			ws.merge_cells(f'K{2 + row}:M{2 + row}')
 
 			row += 1
 
@@ -125,6 +135,10 @@ def viewer():
 		for col in headings.keys():
 			for cell in ws[col]:
 				cell.alignment = Alignment(horizontal='center')
+
+        # Merge cell format
+		ws['K1'].style = 'heading_format'
+		ws['K1'].alignment = Alignment(horizontal='center')
 
 		try:
 			wb.save(save_path)

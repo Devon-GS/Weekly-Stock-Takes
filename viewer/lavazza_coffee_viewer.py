@@ -42,6 +42,8 @@ def viewer():
 		ws['E1'] = 'Theoretical Total'
 		ws['F1'] = 'Actual Count'
 		ws['G1'] = 'Difference'
+		ws.merge_cells('H1:J1')
+		ws['H1'] = 'Comment'
 
 		row = 0
 
@@ -53,6 +55,7 @@ def viewer():
 			ws[f'E{2 + row}'] = f'=(B{2 + row} + D{2 + row})-C{2 + row}'
 			ws[f'F{2 + row}'] = int(rec[2])
 			ws[f'G{2 + row}'] = f'=E{2 + row} - F{2 + row}'
+			ws.merge_cells(f'H{2 + row}:J{2 + row}')
 
 			row += 1
 
@@ -65,6 +68,10 @@ def viewer():
 		for col in headings.keys():
 			for cell in ws[col]:
 				cell.alignment = Alignment(horizontal='center')
+
+		# Merge cell format
+		ws['H1'].style = 'heading_format'
+		ws['H1'].alignment = Alignment(horizontal='center')
 
 		try:
 			wb.save(save_path)
@@ -91,6 +98,8 @@ def viewer():
 		ws['E1'] = 'Theoretical Total'
 		ws['F1'] = 'Actual Count'
 		ws['G1'] = 'Difference'
+		ws.merge_cells('H1:J1')
+		ws['H1'] = 'Comment'
 
 		row = 0
 
@@ -102,6 +111,7 @@ def viewer():
 			ws[f'E{2 + row}'] = f'=(B{2 + row} + D{2 + row})-C{2 + row}'
 			ws[f'F{2 + row}'] = int(rec[2])
 			ws[f'G{2 + row}'] = f'=E{2 + row} - F{2 + row}'
+			ws.merge_cells(f'H{2 + row}:J{2 + row}')
 
 			row += 1
 
@@ -114,6 +124,10 @@ def viewer():
 		for col in headings.keys():
 			for cell in ws[col]:
 				cell.alignment = Alignment(horizontal='center')
+
+		# Merge cell format
+		ws['H1'].style = 'heading_format'
+		ws['H1'].alignment = Alignment(horizontal='center')
 
 		try:
 			wb.save(save_path)

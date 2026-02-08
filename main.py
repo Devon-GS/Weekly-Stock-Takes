@@ -16,30 +16,29 @@ root = Tk()
 coffee_frame = LabelFrame(root, text="Coffee")
 coffee_frame.pack(fill="x", expand="no", padx=20)
 
+milk_button = Button(coffee_frame, text='Milk Usage', width=13, command=milk_usage)
+milk_button.grid(row=1, column=0, padx=(5,10), pady=5)
 
-milk_button = Button(coffee_frame, text='Milk Usage', width=12, command=milk_usage)
-milk_button.grid(row=1, column=0, padx=(5,10))
+milk_viewer_button = Button(coffee_frame, text='Milk Usage Viewer', width=17, command=viewer)
+milk_viewer_button.grid(row=1, column=1, padx=(5,10), pady=5)
 
-milk_viewer_button = Button(coffee_frame, text='Milk Usage Viewer', width=12, command=viewer)
-milk_viewer_button.grid(row=2, column=0, padx=(5,10))
+bean_coffee_button = Button(coffee_frame, text='Bean Coffee', width=13, command=bean_coffee)
+bean_coffee_button.grid(row=2, column=0, padx=(5,10), pady=5)
 
-bean_coffee_button = Button(coffee_frame, text='Bean Coffee', width=12, command=bean_coffee)
-bean_coffee_button.grid(row=3, column=0, padx=(5,10))
+bean_viewer_button = Button(coffee_frame, text='Bean Coffee Viewer', width=17, command=bean_viewer)
+bean_viewer_button.grid(row=2, column=1, padx=(5,10), pady=5)
 
-bean_viewer_button = Button(coffee_frame, text='Bean Coffee Viewer', width=12, command=bean_viewer)
-bean_viewer_button.grid(row=4, column=0, padx=(5,10))
+lavazza_coffee_button = Button(coffee_frame, text='Lavazza Coffee', width=13, command=lavazza_coffee)
+lavazza_coffee_button.grid(row=3, column=0, padx=(5,10), pady=5)
 
-bean_coffee_button = Button(coffee_frame, text='Lavazza Coffee', width=12, command=lavazza_coffee)
-bean_coffee_button.grid(row=5, column=0, padx=(5,10))
+lavazza_viewer_button = Button(coffee_frame, text='Lavazza Coffee Viewer', width=17, command=lavazza_viewer)
+lavazza_viewer_button.grid(row=3, column=1, padx=(5,10), pady=5)
 
-lavazza_viewer_button = Button(coffee_frame, text='Lavazza Coffee Viewer', width=12, command=lavazza_viewer)
-lavazza_viewer_button.grid(row=6, column=0, padx=(5,10))
+sugar_coffee_button = Button(coffee_frame, text='Sugar For Coffee', width=13, command=sugar_coffee)
+sugar_coffee_button.grid(row=4, column=0, padx=(5,10), pady=5)
 
-sugar_coffee_button = Button(coffee_frame, text='Sugar For Coffee', width=12, command=sugar_coffee)
-sugar_coffee_button.grid(row=7, column=0, padx=(5,10))
-
-sugar_viewer_button = Button(coffee_frame, text='Sugar Viewer', width=12, command=sugar_viewer)
-sugar_viewer_button.grid(row=8, column=0, padx=(5,10))
+sugar_viewer_button = Button(coffee_frame, text='Sugar Viewer', width=17, command=sugar_viewer)
+sugar_viewer_button.grid(row=4, column=1, padx=(5,10), pady=5)
 
 
 # ROOT WINDOW CONFIG

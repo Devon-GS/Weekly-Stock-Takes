@@ -45,6 +45,8 @@ def viewer():
 		ws['H1'] = 'Sweetners Used'
 		ws['I1'] = 'Total Cost'
 		ws['J1'] = 'Cost Per Cup'
+		ws.merge_cells('K1:M1')
+		ws['K1'] = 'Comment'
 
 		row = 0
 
@@ -61,6 +63,7 @@ def viewer():
 			sweetner_cost = ws['O2'].value
 			ws[f'I{2 + row}'] = f'=(G{2 + row} * {sugar_cost}) + (H{2 + row} * {sweetner_cost})'
 			ws[f'J{2 + row}'] = f'=I{2 + row} / F{2 + row}'
+			ws.merge_cells(f'K{2 + row}:M{2 + row}')
 
 			row += 1
 
@@ -73,6 +76,10 @@ def viewer():
 		for col in headings.keys():
 			for cell in ws[col]:
 				cell.alignment = Alignment(horizontal='center')
+
+		# Merge cell format
+		ws['K1'].style = 'heading_format'
+		ws['K1'].alignment = Alignment(horizontal='center')
 
 		try:
 			wb.save(save_path)
@@ -101,6 +108,8 @@ def viewer():
 		ws['H1'] = 'Sweetners Used'
 		ws['I1'] = 'Total Cost'
 		ws['J1'] = 'Cost Per Cup'
+		ws.merge_cells('K1:M1')
+		ws['K1'] = 'Comment'
 
 		row = 0
 
@@ -117,6 +126,7 @@ def viewer():
 			sweetner_cost = ws['O2'].value
 			ws[f'I{2 + row}'] = f'=(G{2 + row} * {sugar_cost}) + (H{2 + row} * {sweetner_cost})'
 			ws[f'J{2 + row}'] = f'=I{2 + row} / F{2 + row}'
+			ws.merge_cells(f'K{2 + row}:M{2 + row}')
 
 			row += 1
 
@@ -129,6 +139,10 @@ def viewer():
 		for col in headings.keys():
 			for cell in ws[col]:
 				cell.alignment = Alignment(horizontal='center')
+
+		# Merge cell format
+		ws['K1'].style = 'heading_format'
+		ws['K1'].alignment = Alignment(horizontal='center')
 
 		try:
 			wb.save(save_path)
