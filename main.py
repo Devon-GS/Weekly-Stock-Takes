@@ -1,6 +1,7 @@
 from tkinter import *
 from coffee.milk_use import milk_usage
 from coffee.bean_coffee import bean_coffee
+from coffee.lavazza_coffee import lavazza_coffee
 from viewer.milk_viewer import viewer
 from viewer.bean_coffee_viewer import viewer as bean_viewer
 
@@ -24,6 +25,10 @@ bean_coffee_button.grid(row=3, column=0, padx=(5,10))
 
 bean_viewer_button = Button(coffee_frame, text='Bean Coffee Viewer', width=12, command=bean_viewer)
 bean_viewer_button.grid(row=4, column=0, padx=(5,10))
+
+bean_coffee_button = Button(coffee_frame, text='Lavazza Coffee', width=12, command=lavazza_coffee)
+bean_coffee_button.grid(row=5, column=0, padx=(5,10))
+
 
 # ROOT WINDOW CONFIG
 root.title('Weekly Stock Takes')

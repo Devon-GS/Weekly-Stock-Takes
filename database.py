@@ -29,7 +29,7 @@ def get_db_path(db_filename):
 		
 	return os.path.join(base_path, db_filename)
 
-# ###########################################################################################
+# ################################# TESTING ##########################################################
 database_path = get_db_path('stocktakes.db')
 con = sqlite3.connect(database_path)
 c = con.cursor()
@@ -57,17 +57,12 @@ c.execute('''CREATE TABLE IF NOT EXISTS coffeeBean (
 		)'''
 	)
 
-# c.execute('''CREATE TABLE IF NOT EXISTS sickLeave (
-# 		ID TEXT,
-# 		firstName Text,
-# 		leaveTaken INTEGER,
-# 		leaveStart TEXT,
-# 		leaveEnd TEXT,
-# 		comment TEXT,
-# 		FOREIGN KEY (ID) REFERENCES employees (ID)
-# 		ON DELETE CASCADE
-# 		)'''
-# 	)
+c.execute('''CREATE TABLE IF NOT EXISTS lavazza (
+		date TEXT,
+		deliveries Text,
+		actualCount TEXT
+		)'''
+	)
 
 con.commit()
 con.close()
@@ -109,17 +104,13 @@ if not os.path.exists(database_path):
 			)'''
 		)
 
-	# c.execute('''CREATE TABLE IF NOT EXISTS sickLeave (
-	# 		ID TEXT,
-	# 		firstName Text,
-	# 		leaveTaken INTEGER,
-	# 		leaveStart TEXT,
-	# 		leaveEnd TEXT,
-	# 		comment TEXT,
-	# 		FOREIGN KEY (ID) REFERENCES employees (ID)
-	# 		ON DELETE CASCADE
-	# 		)'''
-	# 	)
+	c.execute('''CREATE TABLE IF NOT EXISTS lavazza (
+		date TEXT,
+		deliveries Text,
+		actualCount TEXT,
+		coffeeSold TEXT
+		)'''
+	)
 
 	con.commit()
 	con.close()
@@ -180,6 +171,27 @@ def bean_use_db(date, ameri, creme, latte, cappu, flat):
 							'cappuccino' : cappu,
 							'flatWhite' : flat,
 							'total' : total_coffees,
+							'coffeeSold' : coffee
+						})
+	
+	con.commit()
+	con.close()
+
+# ##############################################################################################
+# LAVAZZA COFFEE
+# ##############################################################################################
+
+def lavazza_use_db(date, delivery, count):
+	coffee = lavazza_coffee()
+
+	con = sqlite3.connect(database_path)
+	c = con.cursor()
+
+	c.execute("INSERT INTO lavazza VALUES (:date, :deliveries, :actualCount, :coffeeSold)",
+						{
+							'date' : date,
+							'deliveries' : delivery,
+							'actualCount' : count,
 							'coffeeSold' : coffee
 						})
 	
